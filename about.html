@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เกี่ยวกับร้าน — TOKU SHOP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-fade">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="logo-link">
+    <img src="images/logo.png" alt="Logo" class="logo-img" onerror="this.style.display='none';" />
+    <div>
+      <span class="logo-text">TOKU<span style="color:var(--white);">SHOP</span></span>
+      <span class="logo-sub">ของเล่นโทคุแท้ 100%</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"><span class="label-text">Home</span> 🏠</a></li>
+    <li><a href="products.html"><span class="label-text">Products</span> 📦</a></li>
+    <li>
+      <a href="cart.html" class="cart-badge">
+        <span class="label-text">Cart</span> 🛒
+        <span class="cart-count" id="nav-cart-count">0</span>
+      </a>
+    </li>
+    <li><a href="about.html" class="active"><span class="label-text">About</span> 📍</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="about-hero">
+  <h1>เกี่ยวกับ<span>เรา</span></h1>
+  <p>ร้านขายของเล่นโทคุที่คุณไว้วางใจมากกว่า 10 ปี</p>
+</div>
+
+<!-- ABOUT GRID -->
+<div class="about-grid">
+
+  <!-- STORY -->
+  <div class="about-text">
+    <h2>ประวัติ<span>ร้าน</span></h2>
+    <div class="section-divider"></div>
+    <p>
+      TOKUSHOP ก่อตั้งขึ้นในปี 2556 โดย "คุณสมชาย ไรเดอร์" นักสะสมของเล่นโทคุสายพันธุ์แท้ ด้วยความหลงใหลในโทคุซัทสึมาตั้งแต่วัยเด็ก จึงเริ่มต้นจากการสั่งของเล่นส่วนตัวมาจากญี่ปุ่น แล้วต่อมาได้เปิดเป็นร้านออนไลน์เต็มรูปแบบ
+    </p>
+    <p>
+      ปัจจุบันเราเป็นหนึ่งในร้านจำหน่าย DX Belt ที่ใหญ่ที่สุดในประเทศไทย มีลูกค้าประจำกว่า 5,000 ราย และจัดส่งสินค้าไปแล้วกว่า 50,000 ชิ้น ทั้งในประเทศและต่างประเทศ
+    </p>
+    <p>
+      เราคัดสรรเฉพาะสินค้าแท้จากแบรนด์ Bandai ประเทศญี่ปุ่น พร้อมบริการหลังการขายที่ดี เพราะเราเชื่อว่า "ความสุขของคนโทคุ คือพันธกิจของเรา"
+    </p>
+
+    <!-- STATS -->
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; margin-top:2rem;">
+      <div style="background:var(--gray); border:1px solid #222; border-radius:8px; padding:1.2rem; text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--red);">10+</div>
+        <div style="font-size:0.8rem; color:var(--text-muted);">ปีที่เปิดร้าน</div>
+      </div>
+      <div style="background:var(--gray); border:1px solid #222; border-radius:8px; padding:1.2rem; text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--red);">5K+</div>
+        <div style="font-size:0.8rem; color:var(--text-muted);">ลูกค้าประจำ</div>
+      </div>
+      <div style="background:var(--gray); border:1px solid #222; border-radius:8px; padding:1.2rem; text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--red);">50K+</div>
+        <div style="font-size:0.8rem; color:var(--text-muted);">ชิ้นที่จัดส่ง</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div>
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--white); margin-bottom:1rem;">
+      ช่องทาง<span style="color:var(--red);">ติดต่อ</span>
+    </h2>
+    <div class="section-divider"></div>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <span class="contact-icon">📞</span>
+        <div class="contact-info">
+          <div class="label">โทรศัพท์</div>
+          <div class="value">082-XXX-XXXX</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">📘</span>
+        <div class="contact-info">
+          <div class="label">Facebook</div>
+          <div class="value">facebook.com/TokuShopTH</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">💚</span>
+        <div class="contact-info">
+          <div class="label">LINE</div>
+          <div class="value">@tokushop</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">📸</span>
+        <div class="contact-info">
+          <div class="label">Instagram</div>
+          <div class="value">@tokushop.th</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">✉️</span>
+        <div class="contact-info">
+          <div class="label">อีเมล</div>
+          <div class="value">contact@tokushop.th</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">⏰</span>
+        <div class="contact-info">
+          <div class="label">เวลาทำการ</div>
+          <div class="value">จันทร์–เสาร์ 09:00–20:00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADDRESS -->
+<div style="max-width:1200px; margin:0 auto 4rem; padding:0 2rem;">
+  <h2 style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--white); margin-bottom:1rem; text-align:center;">
+    ที่<span style="color:var(--red);">ตั้งร้าน</span>
+  </h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:start;">
+    <div style="background:var(--gray); border:1px solid #222; border-radius:8px; padding:2rem;">
+      <h3 style="font-family:'Rajdhani',sans-serif; font-size:1.2rem; font-weight:700; color:var(--red); margin-bottom:1rem; letter-spacing:1px; text-transform:uppercase;">TOKUSHOP THAILAND</h3>
+      <ul style="list-style:none; color:#aaa; line-height:2.2;">
+        <li>📍 123/45 ซอยโทคุ ถนนพระราม 9</li>
+        <li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;แขวงห้วยขวาง เขตห้วยขวาง</li>
+        <li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;กรุงเทพมหานคร 10310</li>
+        <li>🚇 ใกล้รถไฟฟ้า MRT พระราม 9</li>
+        <li>🅿️ มีที่จอดรถฟรี</li>
+      </ul>
+    </div>
+    <div style="background:var(--gray); border:2px dashed #333; border-radius:8px; display:flex; align-items:center; justify-content:center; min-height:180px; flex-direction:column; gap:0.8rem;">
+      <div style="font-size:3rem;">🗺️</div>
+      <p style="color:var(--text-muted); font-size:0.9rem; text-align:center;">แผนที่ร้าน TOKUSHOP<br><span style="font-size:0.8rem; color:#555;">MRT พระราม 9 ออก 3 เดิน 5 นาที</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- POLICY -->
+<section style="background:var(--gray); border-top:1px solid #222; border-bottom:1px solid #222; padding:3rem 2rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--white); text-align:center; margin-bottom:2rem;">
+      นโยบาย<span style="color:var(--red);">การให้บริการ</span>
+    </h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:1.5rem;">
+      <div style="background:var(--black); border:1px solid #222; border-radius:8px; padding:1.5rem;">
+        <div style="font-size:2rem; margin-bottom:0.8rem;">📦</div>
+        <h3 style="font-family:'Rajdhani',sans-serif; font-weight:700; color:var(--white); margin-bottom:0.5rem;">การจัดส่ง</h3>
+        <p style="color:#888; font-size:0.85rem; line-height:1.7;">จัดส่งผ่าน Kerry / J&T ทั่วประเทศ ภายใน 1–3 วันทำการ ฟรีค่าส่งเมื่อสั่งครบ 5,000 บาท</p>
+      </div>
+      <div style="background:var(--black); border:1px solid #222; border-radius:8px; padding:1.5rem;">
+        <div style="font-size:2rem; margin-bottom:0.8rem;">🔄</div>
+        <h3 style="font-family:'Rajdhani',sans-serif; font-weight:700; color:var(--white); margin-bottom:0.5rem;">คืน/เปลี่ยนสินค้า</h3>
+        <p style="color:#888; font-size:0.85rem; line-height:1.7;">รับคืนสินค้าภายใน 7 วัน หากสินค้าชำรุดจากการผลิต สินค้าต้องอยู่ในสภาพสมบูรณ์</p>
+      </div>
+      <div style="background:var(--black); border:1px solid #222; border-radius:8px; padding:1.5rem;">
+        <div style="font-size:2rem; margin-bottom:0.8rem;">💳</div>
+        <h3 style="font-family:'Rajdhani',sans-serif; font-weight:700; color:var(--white); margin-bottom:0.5rem;">การชำระเงิน</h3>
+        <p style="color:#888; font-size:0.85rem; line-height:1.7;">รับโอนธนาคาร / PromptPay / บัตรเครดิต ผ่าน QR Code ปลอดภัยทุกธุรกรรม</p>
+      </div>
+      <div style="background:var(--black); border:1px solid #222; border-radius:8px; padding:1.5rem;">
+        <div style="font-size:2rem; margin-bottom:0.8rem;">🛡️</div>
+        <h3 style="font-family:'Rajdhani',sans-serif; font-weight:700; color:var(--white); margin-bottom:0.5rem;">รับประกันสินค้า</h3>
+        <p style="color:#888; font-size:0.85rem; line-height:1.7;">สินค้าทุกชิ้นรับประกัน 3 เดือน ในกรณีชำรุดจากการใช้งานปกติ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">TOKUSHOP</div>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="cart.html">Cart</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 TOKUSHOP — ร้านขายของเล่นโทคุ. All rights reserved.</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="cart.js"></script>
+</body>
+</html>

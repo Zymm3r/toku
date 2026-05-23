@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ตะกร้าสินค้า — TOKU SHOP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-fade">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="logo-link">
+    <img src="images/logo.png" alt="Logo" class="logo-img" onerror="this.style.display='none';" />
+    <div>
+      <span class="logo-text">TOKU<span style="color:var(--white);">SHOP</span></span>
+      <span class="logo-sub">ของเล่นโทคุแท้ 100%</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"><span class="label-text">Home</span> 🏠</a></li>
+    <li><a href="products.html"><span class="label-text">Products</span> 📦</a></li>
+    <li>
+      <a href="cart.html" class="active cart-badge">
+        <span class="label-text">Cart</span> 🛒
+        <span class="cart-count" id="nav-cart-count">0</span>
+      </a>
+    </li>
+    <li><a href="about.html"><span class="label-text">About</span> 📍</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<div style="background: linear-gradient(135deg, #0a0a0a, #1a0000); padding: 4rem 2rem 2rem; text-align:center; border-bottom:2px solid var(--red);">
+  <h1 style="font-family:'Bebas Neue',sans-serif; font-size: clamp(2.5rem,6vw,4.5rem); letter-spacing:3px; color:var(--white);">
+    ตะกร้า<span style="color:var(--red);">สินค้า</span>
+  </h1>
+  <p style="color:var(--text-muted); margin-top:0.5rem;">ตรวจสอบรายการสินค้าก่อนชำระเงิน</p>
+</div>
+
+<!-- CART CONTENT -->
+<div class="cart-container">
+  <div id="cart-body"></div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">TOKUSHOP</div>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="cart.html">Cart</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 TOKUSHOP — ร้านขายของเล่นโทคุ</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ORDER CONFIRM MODAL -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal-box">
+    <div class="modal-icon">🎉</div>
+    <h2>สั่งซื้อสำเร็จ!</h2>
+    <p style="margin-bottom:0.5rem;">ขอบคุณที่ใช้บริการ TOKUSHOP</p>
+    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">เราจะติดต่อยืนยันออเดอร์ภายใน 24 ชั่วโมง</p>
+    <button class="btn-primary" style="width:100%;" onclick="confirmOrderDone()">กลับไปช้อปต่อ</button>
+  </div>
+</div>
+
+<script src="cart.js"></script>
+<script>
+  const PRODUCTS = window.TOKU_PRODUCTS;
+
+  function renderCart() {
+    const cart = JSON.parse(localStorage.getItem('toku-cart') || '[]');
+    const body = document.getElementById('cart-body');
+
+    if (cart.length === 0) {
+      body.innerHTML = `
+        <div class="empty-cart">
+          <div class="icon">🛒</div>
+          <h2>ตะกร้าของคุณว่างเปล่า</h2>
+          <p style="color:var(--text-muted); margin-bottom:2rem;">เริ่มเลือกสินค้า DX Belt ที่คุณชื่นชอบได้เลย!</p>
+          <a href="products.html" class="btn-primary">🛍 ดูสินค้าทั้งหมด</a>
+        </div>`;
+      updateCartCount();
+      return;
+    }
+
+    const subtotal = cart.reduce((sum, item) => sum + (PRODUCTS[item.id].price * item.qty), 0);
+    const shipping = subtotal >= 5000 ? 0 : 80;
+    const total = subtotal + shipping;
+
+    let itemsHtml = cart.map((item, idx) => {
+      const p = PRODUCTS[item.id];
+      const rowTotal = p.price * item.qty;
+      return `
+        <div class="cart-item" id="item-${idx}">
+          <img src="${p.img}" alt="${p.name}" onerror="this.src='images/placeholder.png'" />
+          <div class="cart-item-info" style="flex:1;">
+            <p class="cart-item-series">${p.series}</p>
+            <p class="cart-item-name">${p.name}</p>
+            <p style="color:var(--text-muted); font-size:0.8rem; margin-top:2px;">${p.desc}</p>
+          </div>
+          <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+              <div class="qty-val">${item.qty}</div>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+            <p class="cart-item-price">${rowTotal.toLocaleString()} ฿</p>
+            <p style="color:var(--text-muted); font-size:0.75rem;">${p.price.toLocaleString()} ฿ / ชิ้น</p>
+            <button class="btn-delete" onclick="removeItem(${item.id})" title="ลบสินค้า">✕</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    body.innerHTML = `
+      ${itemsHtml}
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:1rem;">
+        <a href="products.html" style="color:var(--red); text-decoration:none; font-family:'Rajdhani',sans-serif; font-weight:600; letter-spacing:1px;">← ช้อปต่อ</a>
+        <button onclick="clearCart()" style="background:transparent; border:1px solid #444; color:var(--text-muted); padding:8px 16px; border-radius:4px; cursor:pointer; font-family:'Rajdhani',sans-serif; transition:all 0.2s;" onmouseover="this.style.borderColor='var(--red)'; this.style.color='var(--red)';" onmouseout="this.style.borderColor='#444'; this.style.color='var(--text-muted)';">🗑 ล้างตะกร้า</button>
+      </div>
+      <div class="cart-summary">
+        <h2>สรุปการสั่งซื้อ</h2>
+        <div class="summary-row">
+          <span>ยอดสินค้า (${cart.reduce((s,i)=>s+i.qty,0)} ชิ้น)</span>
+          <span>${subtotal.toLocaleString()} ฿</span>
+        </div>
+        <div class="summary-row">
+          <span>ค่าจัดส่ง</span>
+          <span>${shipping === 0 ? '<span style="color:#4caf50">ฟรี!</span>' : shipping + ' ฿'}</span>
+        </div>
+        ${subtotal < 5000 ? `<div style="color:var(--text-muted); font-size:0.8rem; margin:0.5rem 0;">ซื้อเพิ่ม ${(5000 - subtotal).toLocaleString()} ฿ เพื่อรับส่วนลดค่าจัดส่ง!</div>` : ''}
+        <div class="summary-total">
+          <span class="label">ยอดรวมทั้งสิ้น</span>
+          <span class="amount">${total.toLocaleString()} ฿</span>
+        </div>
+        <button class="btn-checkout" onclick="checkout()">✅ ยืนยันการสั่งซื้อ</button>
+        <p style="text-align:center; color:var(--text-muted); font-size:0.78rem; margin-top:1rem;">🔒 ชำระเงินปลอดภัย — ยังไม่มีการตัดเงินจริง</p>
+      </div>`;
+
+    updateCartCount();
+  }
+
+  function changeQty(id, delta) {
+    let cart = JSON.parse(localStorage.getItem('toku-cart') || '[]');
+    const idx = cart.findIndex(c => c.id === id);
+    if (idx > -1) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    }
+    localStorage.setItem('toku-cart', JSON.stringify(cart));
+    renderCart();
+  }
+
+  function removeItem(id) {
+    let cart = JSON.parse(localStorage.getItem('toku-cart') || '[]');
+    cart = cart.filter(c => c.id !== id);
+    localStorage.setItem('toku-cart', JSON.stringify(cart));
+    showToast('🗑 ลบสินค้าออกแล้ว');
+    renderCart();
+  }
+
+  function clearCart() {
+    if (confirm('ต้องการล้างตะกร้าสินค้าทั้งหมดใช่ไหม?')) {
+      localStorage.setItem('toku-cart', '[]');
+      showToast('🗑 ล้างตะกร้าแล้ว');
+      renderCart();
+    }
+  }
+
+  function checkout() {
+    document.getElementById('order-modal').classList.add('active');
+  }
+
+  function confirmOrderDone() {
+    localStorage.setItem('toku-cart', '[]');
+    document.getElementById('order-modal').classList.remove('active');
+    renderCart();
+    window.location.href = 'products.html';
+  }
+
+  renderCart();
+</script>
+</body>
+</html>

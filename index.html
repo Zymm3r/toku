@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOKU SHOP — ร้านขายของเล่นโทคุ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-fade">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <a href="index.html" class="logo-link">
+    <img src="images/logo.png" alt="Toku Shop Logo" class="logo-img"
+         onerror="this.style.display='none'; this.nextElementSibling.style.paddingLeft='0';" />
+    <div>
+      <span class="logo-text">TOKU<span style="color:var(--white);">SHOP</span></span>
+      <span class="logo-sub">ของเล่นโทคุแท้ 100%</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active"><span class="label-text">Home</span> 🏠</a></li>
+    <li><a href="products.html"><span class="label-text">Products</span> 📦</a></li>
+    <li>
+      <a href="cart.html" class="cart-badge">
+        <span class="label-text">Cart</span> 🛒
+        <span class="cart-count" id="nav-cart-count">0</span>
+      </a>
+    </li>
+    <li><a href="about.html"><span class="label-text">About</span> 📍</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">⚡ Welcome to the Ultimate Henshin Store</p>
+    <h1>TOKU<span>SHOP</span></h1>
+    <p class="hero-slogan">
+      <strong>สั่งง่าย รวดเร็ว และปลอดภัย 100%</strong><br>
+      แหล่งรวม DX Belt ของแท้ จากทุกยุคสมัย
+    </p>
+    <div class="hero-actions">
+      <a href="products.html" class="btn-primary">🛍 ดูสินค้าทั้งหมด</a>
+      <a href="about.html" class="btn-outline">เกี่ยวกับร้าน</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<div class="features-strip">
+  <div class="feature-item">
+    <span class="feature-icon">🚚</span>
+    <span class="feature-text">จัดส่งรวดเร็ว</span>
+  </div>
+  <div class="feature-item">
+    <span class="feature-icon">✅</span>
+    <span class="feature-text">ของแท้ 100%</span>
+  </div>
+  <div class="feature-item">
+    <span class="feature-icon">🔒</span>
+    <span class="feature-text">ชำระเงินปลอดภัย</span>
+  </div>
+  <div class="feature-item">
+    <span class="feature-icon">💬</span>
+    <span class="feature-text">บริการหลังการขาย</span>
+  </div>
+</div>
+
+<!-- ===== BESTSELLERS ===== -->
+<section class="section" style="background: var(--black);">
+  <div style="max-width:1200px; margin:0 auto;">
+    <h2 class="section-title">สินค้า<span>ขายดี</span></h2>
+    <div class="section-divider"></div>
+    <div class="bestsellers-grid" id="bestsellers-container">
+      <!-- JS fills here -->
+    </div>
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="products.html" class="btn-primary">ดูสินค้าทั้งหมด →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICE TABLE ===== -->
+<section class="section" style="background: var(--gray);">
+  <div style="max-width:1200px; margin:0 auto; text-align:center;">
+    <h2 class="section-title">ตาราง<span>ราคา</span></h2>
+    <div class="section-divider" style="margin:0 auto 2.5rem;"></div>
+    <img src="images/ตาราง.png" alt="ตารางราคาสินค้า TOKU SHOP"
+         style="max-width:100%; border-radius:12px; box-shadow:0 4px 24px rgba(0,0,0,0.4);" />
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section class="section" style="background: var(--gray);">
+  <div style="max-width:1200px; margin:0 auto; text-align:center;">
+    <h2 class="section-title">ทำไมต้อง<span>TOKUSHOP</span></h2>
+    <div class="section-divider" style="margin:0 auto 2.5rem;"></div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:1.5rem; text-align:center;">
+      <div style="background:var(--black); border:1px solid #222; border-radius:8px; padding:2rem 1.5rem;">
+        <div style="font-size:2.5rem; margin-bottom:1rem;">🏆</div>
+        <h3 style="font-family:'Rajdhani',sans-serif; font-size:1.1rem; font-weight:700; color:var(--white); margin-bottom:0.5rem;">ของแท้ทุกชิ้น</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem;">นำเข้าตรงจากญี่ปุ่น มีใบรับประกัน</p>
+      </div>
+      <div style="background:var(--black); border:1px solid #222; border-radius:8px; padding:2rem 1.5rem;">
+        <div style="font-size:2.5rem; margin-bottom:1rem;">⚡</div>
+        <h3 style="font-family:'Rajdhani',sans-serif; font-size:1.1rem; font-weight:700; color:var(--white); margin-bottom:0.5rem;">จัดส่งภายใน 24 ชม.</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem;">สั่งวันนี้ ได้รับพรุ่งนี้ ทั่วประเทศ</p>
+      </div>
+      <div style="background:var(--black); border:1px solid #222; border-radius:8px; padding:2rem 1.5rem;">
+        <div style="font-size:2.5rem; margin-bottom:1rem;">💎</div>
+        <h3 style="font-family:'Rajdhani',sans-serif; font-size:1.1rem; font-weight:700; color:var(--white); margin-bottom:0.5rem;">ราคาสมเหตุสมผล</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem;">คุ้มค่าทุกบาท ไม่มีค่าซ่อนเร้น</p>
+      </div>
+      <div style="background:var(--black); border:1px solid #222; border-radius:8px; padding:2rem 1.5rem;">
+        <div style="font-size:2.5rem; margin-bottom:1rem;">🛡️</div>
+        <h3 style="font-family:'Rajdhani',sans-serif; font-size:1.1rem; font-weight:700; color:var(--white); margin-bottom:0.5rem;">คืนสินค้าได้</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem;">ยินดีคืน-เปลี่ยน ภายใน 7 วัน</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-logo">TOKUSHOP</div>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="cart.html">Cart</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 TOKUSHOP — ร้านขายของเล่นโทคุ. All rights reserved.</p>
+</footer>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-icon">✅</div>
+    <h2>เพิ่มลงตะกร้าแล้ว!</h2>
+    <p id="modal-product-name">—</p>
+    <div style="display:flex; gap:1rem;">
+      <a href="products.html" class="btn-outline" style="flex:1; text-align:center;" onclick="closeModal()">ช้อปต่อ</a>
+      <a href="cart.html" class="btn-primary" style="flex:1; text-align:center;">ไปตะกร้า</a>
+    </div>
+  </div>
+</div>
+
+<script src="cart.js"></script>
+<script>
+  const PRODUCTS = window.TOKU_PRODUCTS;
+
+  // Bestsellers: pick index 0, 3, 7, 10, 14, 18
+  const bestIds = [0, 3, 7];
+  const container = document.getElementById('bestsellers-container');
+  bestIds.forEach(i => {
+    const p = PRODUCTS[i];
+    container.innerHTML += `
+      <div class="bestseller-card product-card">
+        <div class="badge">⭐ ขายดี</div>
+        <div class="product-img-wrap">
+          <img src="${p.img}" alt="${p.name}" onerror="this.src='images/placeholder.png'" />
+        </div>
+        <div class="product-info">
+          <p class="product-series">${p.series}</p>
+          <h2>${p.name}</h2>
+          <p class="product-desc">${p.desc}</p>
+          <p class="product-price">${p.price.toLocaleString()} <span>บาท</span></p>
+          <button class="btn-cart" onclick="addToCart(${i})">+ เพิ่มลงตะกร้า</button>
+        </div>
+      </div>`;
+  });
+
+  function addToCart(id) {
+    const cart = JSON.parse(localStorage.getItem('toku-cart') || '[]');
+    const idx = cart.findIndex(c => c.id === id);
+    if (idx > -1) cart[idx].qty++;
+    else cart.push({ id, qty: 1 });
+    localStorage.setItem('toku-cart', JSON.stringify(cart));
+    updateCartCount();
+    const p = PRODUCTS[id];
+    document.getElementById('modal-product-name').textContent = p.name + ' เพิ่มสำเร็จ!';
+    document.getElementById('modal').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+  }
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
